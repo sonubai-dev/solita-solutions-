@@ -254,7 +254,7 @@ export async function createIntakeGoogleForm({
                     { value: 'Web Platforms & SaaS Development' },
                     { value: 'Mobile Applications (Android/Cross-platform)' },
                     { value: 'Digital Business Systems & Custom Dashboards' },
-                    { value: 'Proprietary Product Inquiry (Vistaro AI / SplitPro)' },
+                    { value: 'Proprietary Product Inquiry (Zellon AI / Vistaro AI / MissCall)' },
                     { value: 'Other Technical Problem' }
                   ]
                 }

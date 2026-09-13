@@ -1,6 +1,6 @@
 import React from 'react';
 import { Cpu, MessageCircle, Phone, Mail, ArrowUpRight, Lock, ExternalLink, Github, FileText, Sparkles } from 'lucide-react';
-import { COMPANY_INFO, VISTARO_AI_URL, SPLITPRO_URL, FOUNDER_RESUME_URL, FOUNDER_GITHUB_URL } from '../config/solitaData';
+import { COMPANY_INFO, ZELLON_AI_URL, VISTARO_AI_URL, MISSCALL_URL, SPLITPRO_URL, FOUNDER_RESUME_URL, FOUNDER_GITHUB_URL } from '../config/solitaData';
 
 interface FooterProps {
   darkMode: boolean;
@@ -127,20 +127,20 @@ export const Footer: React.FC<FooterProps> = ({ darkMode, onOpenLegal, onOpenAdm
           {/* Products & Founder Links */}
           <div className="lg:col-span-3 space-y-3">
             <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400 font-bold">
-              Products & Profiles
+              Products & SaaS
             </div>
 
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
                 <a
-                  href={SPLITPRO_URL}
+                  href={ZELLON_AI_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between text-zinc-300 hover:text-white transition-colors"
                 >
                   <span className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-                    <span>SplitPro</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                    <span>Zellon AI</span>
                   </span>
                   <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-indigo-400 transition-colors" />
                 </a>
@@ -155,6 +155,34 @@ export const Footer: React.FC<FooterProps> = ({ darkMode, onOpenLegal, onOpenAdm
                   <span className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
                     <span>Vistaro AI</span>
+                  </span>
+                  <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-indigo-400 transition-colors" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={MISSCALL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between text-zinc-300 hover:text-white transition-colors"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span>MissCall</span>
+                  </span>
+                  <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-emerald-400 transition-colors" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SPLITPRO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between text-zinc-300 hover:text-white transition-colors"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+                    <span>SplitPro</span>
                   </span>
                   <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-indigo-400 transition-colors" />
                 </a>

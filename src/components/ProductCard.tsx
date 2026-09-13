@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, CheckCircle2, Film, Grid3X3, Sparkles, ExternalLink, Info } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Film, Grid3X3, Sparkles, ExternalLink, Info, PhoneCall, Bot } from 'lucide-react';
 import { ProductItem } from '../types';
 
 interface ProductCardProps {
@@ -9,7 +9,44 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, darkMode, onExplore }) => {
-  const isVistaro = product.id === 'vistaro-ai';
+  const getProductIcon = () => {
+    switch (product.id) {
+      case 'zellon-ai':
+        return <Bot className="w-4 h-4" />;
+      case 'vistaro-ai':
+        return <Film className="w-4 h-4" />;
+      case 'misscall':
+        return <PhoneCall className="w-4 h-4" />;
+      default:
+        return <Grid3X3 className="w-4 h-4" />;
+    }
+  };
+
+  const getProductIconBg = () => {
+    switch (product.id) {
+      case 'zellon-ai':
+        return 'bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/30';
+      case 'vistaro-ai':
+        return 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30';
+      case 'misscall':
+        return 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30';
+      default:
+        return 'bg-zinc-800 border border-zinc-700 text-white';
+    }
+  };
+
+  const getVersionTag = () => {
+    switch (product.id) {
+      case 'zellon-ai':
+        return 'v1.2.0';
+      case 'vistaro-ai':
+        return 'v1.0.4';
+      case 'misscall':
+        return 'v1.1.0';
+      default:
+        return 'v2.2.0';
+    }
+  };
 
   return (
     <div
@@ -28,16 +65,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, darkMode, onE
               {product.category}
             </span>
             <span className="text-[10px] text-zinc-500 font-mono tracking-wider">
-              {product.id === 'vistaro-ai' ? 'v1.0.4' : 'v2.2.0'} • {product.status}
+              {getVersionTag()} • {product.status}
             </span>
           </div>
 
           {/* Product Name & Icon */}
           <div className="flex items-center gap-3 mb-2">
-            <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 ${
-              isVistaro ? 'bg-indigo-600' : 'bg-zinc-800 border border-zinc-700'
-            }`}>
-              {isVistaro ? <Film className="w-4 h-4" /> : <Grid3X3 className="w-4 h-4" />}
+            <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${getProductIconBg()}`}>
+              {getProductIcon()}
             </div>
             <h3 className={`text-2xl font-bold tracking-tight ${
               darkMode ? 'text-white' : 'text-zinc-900'

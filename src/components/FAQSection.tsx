@@ -293,11 +293,11 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ darkMode }) => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
             <button
               id="faq-contact-cta-btn"
               onClick={scrollToContact}
-              className="px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-bold uppercase tracking-widest transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md shadow-indigo-600/20"
+              className="w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-bold uppercase tracking-widest transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md shadow-indigo-600/20"
             >
               <span>Discuss Your Project</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -308,7 +308,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ darkMode }) => {
               href={`https://wa.me/${COMPANY_INFO.contact.whatsappNumber}?text=${encodeURIComponent('Hi Solita Solutions, I have a specific question regarding project timelines and engagement models.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-5 py-3 rounded-full border text-xs font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2 ${
+              className={`w-full sm:w-auto px-5 py-3.5 sm:py-3 rounded-full border text-xs font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2 ${
                 darkMode
                   ? 'border-zinc-800 bg-zinc-900/60 text-zinc-300 hover:text-white hover:border-zinc-700'
                   : 'border-zinc-200 bg-white text-zinc-700 hover:text-zinc-950 hover:border-zinc-300'

@@ -14,14 +14,23 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 import { AdminPage } from './components/admin/AdminPage';
+import { ConsultationModal } from './components/ConsultationModal';
+import { Calendar } from 'lucide-react';
 
 export default function App() {
   // Default to dark premium technology theme as mandated in Section 20
   const [darkMode, setDarkMode] = useState<boolean>(true);
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | null>(null);
+  const [isConsultationOpen, setIsConsultationOpen] = useState<boolean>(false);
+  const [consultationTopic, setConsultationTopic] = useState<string | undefined>(undefined);
   const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => {
     return window.location.hash === '#admin';
   });
+
+  const handleOpenConsultation = (topic?: string) => {
+    setConsultationTopic(topic);
+    setIsConsultationOpen(true);
+  };
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -83,11 +92,15 @@ export default function App() {
         darkMode={darkMode}
         setDarkMode={setDarkMode}
         onOpenAdmin={handleOpenAdmin}
+        onOpenConsultation={() => handleOpenConsultation()}
       />
 
       <main id="main-content">
         {/* 2. Hero */}
-        <Hero darkMode={darkMode} />
+        <Hero
+          darkMode={darkMode}
+          onOpenConsultation={() => handleOpenConsultation()}
+        />
 
         {/* 3. Company positioning */}
         <CompanyPositioning darkMode={darkMode} />
@@ -96,7 +109,10 @@ export default function App() {
         <ProductSection darkMode={darkMode} />
 
         {/* 5. Services */}
-        <ServiceSection darkMode={darkMode} />
+        <ServiceSection
+          darkMode={darkMode}
+          onOpenConsultation={handleOpenConsultation}
+        />
 
         {/* 6. Why Solita */}
         <WhySolita darkMode={darkMode} />
@@ -126,6 +142,33 @@ export default function App() {
         onOpenLegal={(type) => setLegalModalType(type)}
         onOpenAdmin={handleOpenAdmin}
       />
+
+      {/* Project & Solution Consultation Popup Modal */}
+      <ConsultationModal
+        isOpen={isConsultationOpen}
+        onClose={() => setIsConsultationOpen(false)}
+        darkMode={darkMode}
+        initialTopic={consultationTopic}
+      />
+
+      {/* Floating Quick Action: Project & Solution Consultation Trigger */}
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+        <button
+          id="floating-consultation-btn"
+          type="button"
+          onClick={() => handleOpenConsultation()}
+          className="group relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-2xl shadow-indigo-600/40 border border-indigo-400/30 transition-all duration-300 hover:scale-105 cursor-pointer"
+          title="Schedule Project & Solution Consultation"
+        >
+          <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-200 group-hover:rotate-12 transition-transform" />
+          <span className="hidden sm:inline">Book Consultation</span>
+          <span className="sm:hidden">Consult</span>
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+        </button>
+      </div>
 
       {/* Legal Compliance Modal */}
       <LegalModal

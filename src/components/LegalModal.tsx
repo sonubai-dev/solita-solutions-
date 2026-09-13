@@ -70,7 +70,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose, d
               </p>
               <h4 className="font-bold text-white mt-4">1. Proprietary Rights</h4>
               <p>
-                All proprietary products developed by Solita Solutions, including Vistaro AI and SplitPro, along with their respective software architectures, trademarks, and codebases, remain the exclusive property of Solita Solutions.
+                All proprietary products developed by Solita Solutions, including Zellon AI, Vistaro AI, MissCall, and SplitPro, along with their respective software architectures, trademarks, and codebases, remain the exclusive property of Solita Solutions.
               </p>
               <h4 className="font-bold text-white mt-4">2. Client Engagements</h4>
               <p>

@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Sun, Moon, Lock, Github } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sun, Moon, Lock, Github, Calendar, Sparkles } from 'lucide-react';
 import { COMPANY_INFO } from '../config/solitaData';
 
 interface NavbarProps {
   darkMode: boolean;
   setDarkMode: (value: boolean | ((prev: boolean) => boolean)) => void;
   onOpenAdmin?: () => void;
+  onOpenConsultation?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, onOpenAdmin }) => {
+export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, onOpenAdmin, onOpenConsultation }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -21,14 +22,10 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, onOpenAdm
   }, []);
 
   const navLinks = [
-    { label: 'Home', href: '#home' },
     { label: 'Products', href: '#products' },
     { label: 'Services', href: '#services' },
-    { label: 'Why Solita', href: '#why-solita' },
-    { label: 'FAQ', href: '#faq' },
     { label: 'About', href: '#about' },
-    { label: 'Leadership', href: '#leadership' },
-    { label: 'Careers', href: '#careers' },
+    { label: 'FAQ', href: '#faq' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -66,14 +63,14 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, onOpenAdm
           </span>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav id="desktop-nav" aria-label="Main Navigation" className="hidden lg:flex items-center space-x-6">
+        {/* Desktop Navigation - 5 Core Pillars */}
+        <nav id="desktop-nav" aria-label="Main Navigation" className="hidden lg:flex items-center space-x-6 xl:space-x-8">
           {navLinks.map((link) => (
             <button
               key={link.label}
               id={`nav-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
               onClick={() => handleNavClick(link.href)}
-              className={`text-[11px] uppercase tracking-[0.2em] font-medium transition-colors cursor-pointer ${
+              className={`text-xs uppercase tracking-[0.2em] font-medium transition-colors cursor-pointer py-1 ${
                 darkMode
                   ? 'text-zinc-400 hover:text-white'
                   : 'text-zinc-600 hover:text-zinc-950'
@@ -85,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, onOpenAdm
         </nav>
 
         {/* Action Controls */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2.5 xl:gap-3">
           {/* GitHub Profile */}
           <a
             id="nav-github-btn"
@@ -137,16 +134,18 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, onOpenAdm
             {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5 text-indigo-600" />}
           </button>
 
-          {/* Primary CTA: Talk to Us - Editorial Pill Button */}
+          {/* Project & Solution Consultation Button */}
           <button
-            id="nav-talk-to-us-btn"
-            onClick={() => handleNavClick('#contact')}
-            className={`border border-indigo-500/50 text-indigo-400 px-6 py-2 rounded-full text-[11px] uppercase tracking-widest font-bold hover:bg-indigo-500 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer ${
-              !darkMode ? 'bg-indigo-50/50 hover:bg-indigo-600 hover:text-white text-indigo-600' : ''
-            }`}
+            id="nav-consultation-btn"
+            type="button"
+            onClick={() => {
+              if (onOpenConsultation) onOpenConsultation();
+              else handleNavClick('#contact');
+            }}
+            className="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-[11px] uppercase tracking-widest font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm shadow-indigo-600/30"
           >
-            <span>Talk to Us</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <Calendar className="w-3.5 h-3.5" />
+            <span>Consultation</span>
           </button>
         </div>
 
@@ -186,7 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, onOpenAdm
       {mobileMenuOpen && (
         <div
           id="mobile-drawer-menu"
-          className={`lg:hidden border-b px-6 pt-4 pb-8 space-y-3 transition-all ${
+          className={`lg:hidden border-b px-6 pt-4 pb-8 space-y-3 max-h-[calc(100vh-5rem)] overflow-y-auto transition-all ${
             darkMode
               ? 'bg-[#080808] border-zinc-800 text-zinc-200'
               : 'bg-[#FAFAFA] border-zinc-200 text-zinc-800 shadow-xl'
@@ -209,12 +208,16 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, onOpenAdm
 
           <div className="pt-4 mt-2 border-t border-zinc-800 flex flex-col gap-3">
             <button
-              id="mobile-nav-cta-btn"
-              onClick={() => handleNavClick('#contact')}
-              className="w-full py-2.5 px-5 border border-indigo-500/50 text-indigo-400 hover:bg-indigo-500 hover:text-white rounded-full text-[11px] uppercase tracking-widest font-bold text-center flex items-center justify-center gap-2 transition-all"
+              id="mobile-nav-consultation-btn"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (onOpenConsultation) onOpenConsultation();
+                else handleNavClick('#contact');
+              }}
+              className="w-full py-2.5 px-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full text-[11px] uppercase tracking-widest font-bold text-center flex items-center justify-center gap-2 transition-all shadow-md shadow-indigo-600/30"
             >
-              <span>Talk to Us</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Project Consultation</span>
             </button>
             <button
               id="mobile-admin-btn"

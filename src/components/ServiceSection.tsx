@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { Bot, Zap, Code, Smartphone, Layers, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { Bot, Zap, Code, Smartphone, Layers, ArrowRight, ArrowUpRight, Check, Calendar, Sparkles } from 'lucide-react';
 import { SERVICES_DATA } from '../config/solitaData';
 import { ServiceCategory } from '../types';
 
 interface ServiceSectionProps {
   darkMode: boolean;
+  onOpenConsultation?: (topic?: string) => void;
 }
 
-export const ServiceSection: React.FC<ServiceSectionProps> = ({ darkMode }) => {
+export const ServiceSection: React.FC<ServiceSectionProps> = ({ darkMode, onOpenConsultation }) => {
   const [activeServiceId, setActiveServiceId] = useState<string>(SERVICES_DATA[0].id);
 
   const getIcon = (iconName: string) => {
@@ -75,22 +76,25 @@ export const ServiceSection: React.FC<ServiceSectionProps> = ({ darkMode }) => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 w-full sm:w-auto">
             <button
               type="button"
               id="services-build-with-solita-btn"
-              onClick={scrollToContact}
-              className="px-7 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] uppercase tracking-widest transition-all flex items-center gap-2 shadow-sm shadow-indigo-600/20 cursor-pointer"
+              onClick={() => {
+                if (onOpenConsultation) onOpenConsultation();
+                else scrollToContact();
+              }}
+              className="w-full sm:w-auto px-7 py-3.5 sm:py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-sm shadow-indigo-600/20 cursor-pointer"
             >
-              <span>Build With Solita</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Book Consultation</span>
             </button>
 
             <button
               type="button"
               id="services-talk-to-us-btn"
               onClick={scrollToContact}
-              className={`px-7 py-3 rounded-full font-bold text-[11px] uppercase tracking-widest border transition-all flex items-center gap-2 cursor-pointer ${
+              className={`w-full sm:w-auto px-7 py-3.5 sm:py-3 rounded-full font-bold text-[11px] uppercase tracking-widest border transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 darkMode
                   ? 'border-zinc-800 bg-zinc-900/40 text-zinc-300 hover:text-white hover:bg-zinc-800'
                   : 'border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100'
@@ -190,10 +194,14 @@ export const ServiceSection: React.FC<ServiceSectionProps> = ({ darkMode }) => {
             <button
               type="button"
               id="services-start-custom-project-btn"
-              onClick={scrollToContact}
+              onClick={() => {
+                if (onOpenConsultation) onOpenConsultation('Custom Engineered Solutions');
+                else scrollToContact();
+              }}
               className="w-full py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-[11px] uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-indigo-600/20"
             >
-              <span>Build With Solita</span>
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Project & Solution Consultation</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

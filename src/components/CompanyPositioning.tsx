@@ -71,7 +71,7 @@ export const CompanyPositioning: React.FC<CompanyPositioningProps> = ({ darkMode
             <div className={`pt-4 border-t ${darkMode ? 'border-zinc-800/80' : 'border-zinc-100'} space-y-2`}>
               <div className="flex items-center gap-2 text-xs font-mono text-indigo-400 font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-                <span>Active Flagships: Vistaro AI & SplitPro</span>
+                <span>Active Flagships: Zellon AI, Vistaro AI, MissCall</span>
               </div>
               <div className={`text-xs ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>
                 100% internally owned, architected, and continuously evolved.
@@ -162,11 +162,11 @@ export const CompanyPositioning: React.FC<CompanyPositioningProps> = ({ darkMode
                     darkMode ? 'bg-zinc-900/60 border-zinc-800' : 'bg-white border-zinc-200'
                   }`}>
                     <div className="flex items-center justify-between">
-                      <span className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-zinc-900'}`}>Vistaro AI</span>
+                      <span className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-zinc-900'}`}>Zellon AI</span>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Live</span>
                     </div>
                     <span className={`text-xs block mt-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                      AI Visual Content & Image-to-Video Platform
+                      AI Automation & Intelligent Agentic Workflow Platform
                     </span>
                   </div>
 
@@ -174,11 +174,23 @@ export const CompanyPositioning: React.FC<CompanyPositioningProps> = ({ darkMode
                     darkMode ? 'bg-zinc-900/60 border-zinc-800' : 'bg-white border-zinc-200'
                   }`}>
                     <div className="flex items-center justify-between">
-                      <span className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-zinc-900'}`}>SplitPro</span>
+                      <span className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-zinc-900'}`}>Vistaro AI</span>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Live</span>
                     </div>
                     <span className={`text-xs block mt-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                      Image Processing & Precision Grid Workflow Utility
+                      AI Visual Content & Image-to-Video Creation Platform
+                    </span>
+                  </div>
+
+                  <div className={`p-3 rounded-xl border ${
+                    darkMode ? 'bg-zinc-900/60 border-zinc-800' : 'bg-white border-zinc-200'
+                  }`}>
+                    <div className="flex items-center justify-between">
+                      <span className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-zinc-900'}`}>MissCall</span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Live</span>
+                    </div>
+                    <span className={`text-xs block mt-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                      Cloud Telephony Dashboard & Instant Follow-up Automation
                     </span>
                   </div>
                 </div>
@@ -195,7 +207,7 @@ export const CompanyPositioning: React.FC<CompanyPositioningProps> = ({ darkMode
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div className={`p-2.5 rounded-xl border ${darkMode ? 'bg-zinc-900/60 border-zinc-800 text-zinc-300' : 'bg-white border-zinc-200 text-zinc-700'}`}>
                     <span className="font-bold text-indigo-400 block mb-0.5">AI Solutions</span>
                     <span>Agents & Automations</span>

@@ -1,7 +1,9 @@
 import { CareerRole, LeaderProfile, ProductItem, ServiceCategory, WhySolitaPoint } from '../types';
 
 // Configurable Live Product & Founder Profile URLs
+export const ZELLON_AI_URL = "https://zellonai.online/";
 export const VISTARO_AI_URL = "https://vistaroai.online/";
+export const MISSCALL_URL = "https://web-dashboard-eight-mu.vercel.app/";
 export const SPLITPRO_URL = "https://split-pro-beta.vercel.app/";
 export const FOUNDER_RESUME_URL = "https://sonu-kumar-ai-engineer.vercel.app/";
 export const FOUNDER_GITHUB_URL = "https://github.com/sonubai-dev";
@@ -23,7 +25,9 @@ export const COMPANY_INFO = {
     githubUrl: FOUNDER_GITHUB_URL
   },
   products: {
+    zellon: ZELLON_AI_URL,
     vistaro: VISTARO_AI_URL,
+    misscall: MISSCALL_URL,
     splitpro: SPLITPRO_URL
   },
   contact: {
@@ -38,13 +42,36 @@ export const COMPANY_INFO = {
 
 export const PRODUCTS_DATA: ProductItem[] = [
   {
+    id: "zellon-ai",
+    name: "Zellon AI",
+    category: "AI Automation & Intelligence SaaS",
+    tagline: "Next-generation AI intelligence and automated workflow platform.",
+    description: "Zellon AI is an intelligent AI SaaS platform engineered for automated operations, smart workflows, and advanced agentic intelligence for modern enterprises and digital teams.",
+    status: "Product",
+    ctaText: "Launch Zellon AI",
+    url: ZELLON_AI_URL,
+    isHighlighted: true,
+    highlights: [
+      "Autonomous AI workflow & agent execution engine",
+      "Intelligent context processing & smart generation",
+      "Seamless cloud deployment with enterprise reliability"
+    ],
+    useCases: [
+      "AI Workflow Automation",
+      "Smart Business Intelligence",
+      "Automated Operations",
+      "Agentic Task Orchestration",
+      "Enterprise Efficiency"
+    ]
+  },
+  {
     id: "vistaro-ai",
     name: "Vistaro AI",
     category: "AI Visual Content Platform",
     tagline: "AI-powered visual content creation.",
     description: "Vistaro AI is an AI-powered visual content and image-to-video platform designed to transform static visuals into engaging dynamic content.",
     status: "Product",
-    ctaText: "Explore Vistaro AI",
+    ctaText: "Launch Vistaro AI",
     url: VISTARO_AI_URL,
     isHighlighted: true,
     highlights: [
@@ -60,6 +87,29 @@ export const PRODUCTS_DATA: ProductItem[] = [
       "Promotional videos",
       "Image-to-video generation",
       "AI-powered visual storytelling"
+    ]
+  },
+  {
+    id: "misscall",
+    name: "MissCall",
+    category: "Call Automation & Lead Recovery SaaS",
+    tagline: "Cloud web dashboard for missed call capture and automated customer follow-ups.",
+    description: "MissCall is an intelligent web dashboard and telephony automation SaaS that captures incoming missed calls, triggers instant SMS/WhatsApp follow-ups, and turns lost calls into qualified leads.",
+    status: "Product",
+    ctaText: "Launch MissCall",
+    url: MISSCALL_URL,
+    isHighlighted: true,
+    highlights: [
+      "Instant missed-call detection & webhook logging",
+      "Automated multi-channel response & lead capture",
+      "Real-time analytics & centralized web dashboard"
+    ],
+    useCases: [
+      "Lead recovery",
+      "Inbound telephony automation",
+      "Customer response workflows",
+      "Sales inquiry tracking",
+      "Business call analytics"
     ]
   },
   {

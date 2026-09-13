@@ -774,7 +774,7 @@ Message: ${formData.message}`;
                     </button>
 
                     {/* Quick Gmail Direct Option */}
-                    <div className="flex items-center justify-between gap-2 pt-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-1">
                       <button
                         type="button"
                         onClick={() => {

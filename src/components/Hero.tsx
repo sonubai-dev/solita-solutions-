@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Sparkles, Layers, Cpu, Code2, Bot, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, Sparkles, Layers, Cpu, Code2, Bot, ArrowUpRight, Calendar } from 'lucide-react';
 import { COMPANY_INFO } from '../config/solitaData';
 
 interface HeroProps {
   darkMode: boolean;
+  onOpenConsultation?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ darkMode }) => {
+export const Hero: React.FC<HeroProps> = ({ darkMode, onOpenConsultation }) => {
   const rotatingWords = ['Technology', 'AI Systems', 'Automation', 'Intelligent Apps', 'Digital Platforms'];
   const [activeWordIdx, setActiveWordIdx] = useState(0);
 
@@ -67,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({ darkMode }) => {
             </div>
 
             {/* Primary Headline with Editorial Dual-Tone Contrast & 1s Loop Animation */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.12] sm:leading-[1.05] break-words">
               <span className={darkMode ? 'text-white' : 'text-zinc-950'}>
                 Building{' '}
                 <span
@@ -98,20 +99,37 @@ export const Hero: React.FC<HeroProps> = ({ darkMode }) => {
             </p>
 
             {/* Action Buttons: Editorial Pill Styling */}
-            <div className="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5 pt-2 w-full">
               <button
                 id="hero-explore-products-btn"
                 onClick={() => scrollTo('#products')}
-                className="w-full sm:w-auto px-7 py-3 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-bold text-[11px] uppercase tracking-widest rounded-full shadow-lg shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer group"
+                className="w-full sm:w-auto px-6 py-3.5 sm:py-3 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-bold text-[11px] uppercase tracking-widest rounded-full shadow-lg shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer group"
               >
                 <span>Explore Our Products</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </button>
 
               <button
+                id="hero-consultation-btn"
+                type="button"
+                onClick={() => {
+                  if (onOpenConsultation) onOpenConsultation();
+                  else scrollTo('#contact');
+                }}
+                className={`w-full sm:w-auto px-6 py-3.5 sm:py-3 font-bold text-[11px] uppercase tracking-widest rounded-full border transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  darkMode
+                    ? 'border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300'
+                    : 'border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 shadow-sm'
+                }`}
+              >
+                <Calendar className="w-3.5 h-3.5 text-indigo-400" />
+                <span>Book Consultation</span>
+              </button>
+
+              <button
                 id="hero-work-with-us-btn"
                 onClick={() => scrollTo('#contact')}
-                className={`w-full sm:w-auto px-7 py-3 font-bold text-[11px] uppercase tracking-widest rounded-full border transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`w-full sm:w-auto px-6 py-3.5 sm:py-3 font-bold text-[11px] uppercase tracking-widest rounded-full border transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   darkMode
                     ? 'border-zinc-800 bg-zinc-900/40 hover:bg-zinc-800 text-zinc-300 hover:text-white'
                     : 'border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800 shadow-sm'
@@ -123,7 +141,7 @@ export const Hero: React.FC<HeroProps> = ({ darkMode }) => {
             </div>
 
             {/* Editorial Metrics */}
-            <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-zinc-800/80 w-full">
+            <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 border-t border-zinc-800/80 w-full">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500">
                   Active Model
@@ -137,7 +155,7 @@ export const Hero: React.FC<HeroProps> = ({ darkMode }) => {
                   Proprietary Stack
                 </div>
                 <div className={`text-sm font-bold mt-1 ${darkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
-                  Vistaro AI & SplitPro
+                  Zellon AI • Vistaro • MissCall
                 </div>
               </div>
               <div>

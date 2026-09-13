@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Sparkles, X, CheckCircle, ExternalLink, Terminal, Shield, Layers } from 'lucide-react';
-import { PRODUCTS_DATA, VISTARO_AI_URL, SPLITPRO_URL } from '../config/solitaData';
+import { PRODUCTS_DATA, ZELLON_AI_URL, VISTARO_AI_URL, MISSCALL_URL, SPLITPRO_URL } from '../config/solitaData';
 import { ProductCard } from './ProductCard';
 import { ProductItem } from '../types';
 
@@ -53,8 +53,8 @@ export const ProductSection: React.FC<ProductSectionProps> = ({ darkMode }) => {
           </p>
         </div>
 
-        {/* Highlighted Products Cards: Vistaro AI & SplitPro */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        {/* Highlighted Products Cards: Zellon AI, Vistaro AI, MissCall & SplitPro */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           {PRODUCTS_DATA.map((product) => (
             <ProductCard
               key={product.id}
@@ -268,7 +268,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({ darkMode }) => {
             </h3>
 
             <p className={`text-sm leading-relaxed mb-6 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              Solita Solutions is an active technology company. Our current highlighted products are <strong>Vistaro AI</strong> and <strong>SplitPro</strong>. Our internal engineering teams continuously prototype tools in:
+              Solita Solutions is an active technology company. Our current SaaS and proprietary products include <strong>Zellon AI</strong>, <strong>Vistaro AI</strong>, <strong>MissCall</strong>, and <strong>SplitPro</strong>. Our internal engineering teams continuously prototype tools in:
             </p>
 
             <div className="space-y-2 mb-6">
